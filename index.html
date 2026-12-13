@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10121b" />
+    <title>Nova — Yeni sekme</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Nova ana sayfa">
+          <span class="brand-mark">✦</span><span>nova</span>
+        </a>
+        <button class="sidebar-action active" id="homeButton"><span>⌂</span> Ana sayfa</button>
+        <button class="sidebar-action" id="bookmarksButton"><span>☆</span> Yer işaretleri</button>
+        <div class="sidebar-bottom">
+          <button class="sidebar-action" id="permissionsButton"><span>◉</span> İzinler</button>
+          <button class="sidebar-action" id="settingsButton"><span>⚙</span> Görünümü özelleştir</button>
+          <div class="profile"><span class="avatar">N</span><span><b>Nova</b><small>Kişisel alanın</small></span><span class="profile-menu">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="browser-bar">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <div class="tabs" id="tabs"></div>
+          <button class="new-tab" id="newTab" aria-label="Yeni sekme">+</button>
+          <div class="browser-controls">
+            <button id="backButton" aria-label="Geri">‹</button>
+            <button id="forwardButton" aria-label="İleri">›</button>
+            <button id="reloadButton" aria-label="Yenile">↻</button>
+            <form class="address-form" id="addressForm">
+              <span class="lock">◈</span>
+              <input id="addressInput" aria-label="Arama yap veya adres gir" placeholder="Ara veya web adresi gir" autocomplete="off" />
+              <button type="submit" class="address-go" aria-label="Git">↵</button>
+            </form>
+            <button class="top-action" id="bookmarkCurrent" title="Yer işaretlerine ekle" aria-label="Yer işaretlerine ekle">☆</button>
+            <button class="top-action" id="topSettings" title="Ayarlar" aria-label="Ayarlar">⋮</button>
+          </div>
+        </header>
+
+        <section class="viewport" id="viewport">
+          <div class="home-view" id="homeView">
+            <div class="home-content">
+              <div class="date-line" id="dateLine"></div>
+              <div class="hero-logo"><span>✦</span></div>
+              <p class="eyebrow">YENİ SEKME · YENİ OLASILIKLAR</p>
+              <h1>Merhaba, <span>keşfetmeye</span> hazır mısın?</h1>
+              <p class="hero-subtitle">Aklındaki her şey için Nova'da ara.</p>
+              <form class="search-form" id="searchForm">
+                <span class="search-icon">⌕</span>
+                <input id="searchInput" placeholder="Nova'da ara veya bir adres yaz..." autocomplete="off" aria-label="Nova'da ara" />
+                <kbd>↵</kbd>
+              </form>
+              <div class="search-hint"><span class="sparkle">✧</span> Nova Search · Web ve ansiklopedi sonuçları</div>
+
+              <div class="shortcuts-heading"><span>KISAYOLLAR</span><button id="addShortcut">＋ Ekle</button></div>
+              <div class="shortcuts" id="shortcuts"></div>
+              <div class="recent-section" id="recentSection">
+                <div class="shortcuts-heading"><span>SON ARAMALAR</span><button id="clearRecent">Temizle</button></div>
+                <div class="recent-list" id="recentList"></div>
+              </div>
+            </div>
+            <div class="home-footer"><span>Nova Browser · Kişisel alanın</span><button id="footerCustomize">✧ Özelleştir</button></div>
+          </div>
+          <section class="results-view hidden" id="resultsView">
+            <div class="results-inner">
+              <div class="results-brand"><span>✦</span> nova <small>search</small></div>
+              <form class="search-form results-search" id="resultsSearchForm">
+                <span class="search-icon">⌕</span><input id="resultsSearchInput" aria-label="Aramayı değiştir" />
+                <button class="search-submit" type="submit">Ara</button>
+              </form>
+              <div class="result-meta" id="resultMeta"></div>
+              <div class="results-list" id="resultsList"></div>
+              <div class="web-search-callout" id="webSearchCallout"></div>
+            </div>
+          </section>
+          <section class="page-view hidden" id="pageView">
+            <div class="page-toolbar"><span id="pageAddress"></span><button id="openExternal">↗ Yeni sekmede aç</button></div>
+            <iframe id="pageFrame" title="Web sayfası" referrerpolicy="no-referrer"></iframe>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading"><div><p class="eyebrow">NOVA AYARLARI</p><h2 id="modalTitle">Görünümü özelleştir</h2></div><button class="modal-close" id="modalClose" aria-label="Kapat">×</button></div>
+        <div class="setting-row"><div><b>Tema</b><small>Nova'nın görünümünü seç</small></div><div class="theme-options"><button data-theme-choice="dark">Gece</button><button data-theme-choice="light">Aydınlık</button><button data-theme-choice="violet">Mor</button></div></div>
+        <div class="setting-row"><div><b>Arama motoru</b><small>Nova Search dış arama sağlayıcısı</small></div><select id="searchProvider"><option value="duckduckgo">DuckDuckGo</option><option value="google">Google</option><option value="bing">Bing</option></select></div>
+        <div class="setting-row"><div><b>Vurgu rengi</b><small>Arayüzün renk tonunu belirle</small></div><div class="color-options"><button data-accent="#a78bfa" style="--swatch:#a78bfa" aria-label="Mor"></button><button data-accent="#65d6c4" style="--swatch:#65d6c4" aria-label="Turkuaz"></button><button data-accent="#ff9d76" style="--swatch:#ff9d76" aria-label="Turuncu"></button><button data-accent="#75a7ff" style="--swatch:#75a7ff" aria-label="Mavi"></button></div></div>
+        <div class="setting-row"><div><b>Yer işaretleri</b><small>Kısayollarını yönet</small></div><button class="outline-button" id="manageBookmarks">Düzenle</button></div>
+        <p class="settings-note">Tercihlerin bu cihazda saklanır. Web sitelerinin konum, kamera ve mikrofon izinleri tarayıcının güvenlik ayarlarıyla yönetilir.</p>
+      </section>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
